@@ -21,3 +21,7 @@ Scaffolded Flutter 3.41.3 with the owner's Riverpod/Drift/go_router dependency s
 ## 2026-11-24 — task 2 domain core
 
 Added the immutable Freezed `Card`, enums, `filterCards`, `isVisible`, and `withEnrichment` with no Flutter imports. Three domain tests failed before implementation and pass after. Local commit only, nothing pushed.
+
+## 2026-11-24 — task 3 local enricher
+
+Added `Enricher`, `LocalEnricher`, and the host-to-type table with a fixed tag vocabulary and 200-character summary. Both tests failed before implementation and pass after. Local commit only, nothing pushed.
