@@ -492,8 +492,8 @@ Expected: PASS.
 
 ## Final verification
 
-- [ ] Run `flutter test` — all tests pass.
-- [ ] Run `flutter analyze` — no issues.
-- [ ] Run the app on a simulator and capture Library, Save, and Detail screenshots; compare against the approved mock.
-- [ ] Append a dated `JOURNAL.md` entry and tick all `DOCS.md` task boxes.
-- [ ] Stop here for owner review. No push, PR, or release without explicit authorization.
+- [x] Run `flutter test` — all tests pass (22 tests).
+- [x] Run `flutter analyze` — no issues.
+- [x] Run the app on a simulator and capture Library, Save, and Detail screenshots; compare against the approved mock (`docs/screenshots/2026-11-25/`).
+- [x] Append a dated `JOURNAL.md` entry and tick all `DOCS.md` task boxes.
+- [x] Stop here for owner review. No push, PR, or release without explicit authorization.

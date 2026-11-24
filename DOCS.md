@@ -4,7 +4,7 @@
 
 - Spec: `docs/superpowers/specs/2026-11-24-mymind-flutter-design.md`
 - Plan: `docs/superpowers/plans/2026-11-24-mymind-flutter.md`
-- Current: all ten plan tasks implemented and committed on `feat/mymind-flutter`; final whole-branch review and simulator capture in progress.
+- Current: all ten plan tasks and four review fixes committed on `feat/mymind-flutter`; tests, analyzer, and simulator capture verified; awaiting owner review.
 - Visual gate: approved mock at `docs/mocks/2026-11-24-mymind-flutter/shot.png`; production screens now exist and are checked against it.
 
 ## Tasks

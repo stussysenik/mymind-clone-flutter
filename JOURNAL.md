@@ -73,3 +73,7 @@ Owner approved `docs/mocks/2026-11-24-mymind-flutter/shot.png` in the same turn 
 ## 2026-11-25 — simulator fidelity pass
 
 Ran the app on iOS simulators (iPhone 16 light, iPhone 17 Pro Max dark) and compared against the approved mock. Added a `Save` tooltip and circular FAB, a semantic label on cards, and neutral action buttons on detail so the accent marks state only. Screenshots in `docs/screenshots/2026-11-25/`; full suite and analyzer green. Nothing pushed.
+
+## 2026-11-25 — final verification
+
+A fresh review found four Important findings: out-of-range persisted type crashed the feed, rollback could hide a ghost card, detail edits failed silently, and the mock's owner yes was not recorded. Each is fixed with a failing-then-passing test or a committed record. Final `flutter test` 22/22 and `flutter analyze` clean; simulator screenshots prove light, dark, save, and detail surfaces. All ten plan tasks and final checks ticked. Stopping for owner review; nothing pushed.
