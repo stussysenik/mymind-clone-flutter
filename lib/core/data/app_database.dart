@@ -15,10 +15,22 @@ class StringListConverter extends TypeConverter<List<String>, String> {
   String toSql(List<String> value) => value.join('\u001f');
 }
 
+class CardTypeConverter extends TypeConverter<CardType, int> {
+  const CardTypeConverter();
+
+  @override
+  CardType fromSql(int fromDb) => fromDb >= 0 && fromDb < CardType.values.length
+      ? CardType.values[fromDb]
+      : CardType.unknown;
+
+  @override
+  int toSql(CardType value) => value.index;
+}
+
 @DataClassName('CardRow')
 class Cards extends Table {
   TextColumn get id => text()();
-  IntColumn get type => intEnum<CardType>()();
+  IntColumn get type => integer().map(const CardTypeConverter())();
   TextColumn get title => text()();
   TextColumn get body => text()();
   TextColumn get url => text().nullable()();

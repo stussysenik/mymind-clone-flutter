@@ -446,8 +446,8 @@ class $CardsTable extends Cards with TableInfo<$CardsTable, CardRow> {
     return $CardsTable(attachedDatabase, alias);
   }
 
-  static JsonTypeConverter2<CardType, int, int> $convertertype =
-      const EnumIndexConverter<CardType>(CardType.values);
+  static TypeConverter<CardType, int> $convertertype =
+      const CardTypeConverter();
   static TypeConverter<List<String>, String> $convertertags =
       const StringListConverter();
   static JsonTypeConverter2<SourceKind, int, int> $convertersourceKind =
@@ -601,9 +601,7 @@ class CardRow extends DataClass implements Insertable<CardRow> {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return CardRow(
       id: serializer.fromJson<String>(json['id']),
-      type: $CardsTable.$convertertype.fromJson(
-        serializer.fromJson<int>(json['type']),
-      ),
+      type: serializer.fromJson<CardType>(json['type']),
       title: serializer.fromJson<String>(json['title']),
       body: serializer.fromJson<String>(json['body']),
       url: serializer.fromJson<String?>(json['url']),
@@ -632,7 +630,7 @@ class CardRow extends DataClass implements Insertable<CardRow> {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
       'id': serializer.toJson<String>(id),
-      'type': serializer.toJson<int>($CardsTable.$convertertype.toJson(type)),
+      'type': serializer.toJson<CardType>(type),
       'title': serializer.toJson<String>(title),
       'body': serializer.toJson<String>(body),
       'url': serializer.toJson<String?>(url),

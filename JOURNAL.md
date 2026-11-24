@@ -53,3 +53,7 @@ Extracted `SaveController` with optimistic insert, enrichment after insert, roll
 ## 2026-11-25 — task 10 card detail
 
 Replaced the shell placeholder with the detail screen: hero box, title and note editors that stamp their edit timestamps, tags, conditional source link, Retry, archive/restore, trash/restore, and permanent delete. Both tests failed before implementation and pass after; 18 tests and the analyzer green. Local commit only, nothing pushed.
+
+## 2026-11-25 — review fix: future card type
+
+Whole-branch review found that `intEnum<CardType>()` throws on an out-of-range persisted index, breaking the unknown-type anti-goal. Added `CardTypeConverter` with an `unknown` fallback and a raw-SQL regression test that failed before the fix and passes after. Local commit only, nothing pushed.
