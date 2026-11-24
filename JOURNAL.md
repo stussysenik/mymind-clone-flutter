@@ -49,3 +49,7 @@ Replaced the shell placeholder with the real Library: count, theme toggle, tag m
 ## 2026-11-25 — task 9 save controller
 
 Extracted `SaveController` with optimistic insert, enrichment after insert, rollback on write failure, and a visible failed stage when only enrichment throws. Three tests failed before implementation and pass after; full suite green. Local commit only, nothing pushed.
+
+## 2026-11-25 — task 10 card detail
+
+Replaced the shell placeholder with the detail screen: hero box, title and note editors that stamp their edit timestamps, tags, conditional source link, Retry, archive/restore, trash/restore, and permanent delete. Both tests failed before implementation and pass after; 18 tests and the analyzer green. Local commit only, nothing pushed.

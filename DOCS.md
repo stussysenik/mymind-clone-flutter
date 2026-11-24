@@ -20,4 +20,4 @@
 - [x] Task 7 — Card tile and masonry grid
 - [x] Task 8 — Library screen
 - [x] Task 9 — Optimistic save sheet
-- [ ] Task 10 — Card detail screen
+- [x] Task 10 — Card detail screen
