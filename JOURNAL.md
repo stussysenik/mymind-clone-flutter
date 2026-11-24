@@ -33,3 +33,7 @@ Added the Drift `Cards` table as `CardRow`, `AppDatabase`, `DriftCardsRepository
 ## 2026-11-24 — task 5 visual mock
 
 Built `docs/mocks/2026-11-24-mymind-flutter/mock.html` with the three mobile screens, captured `shot.png` from headless Chrome, and recorded the token-source decision in `design.md`. Visual review is queued for the owner; no Flutter UI code written yet. Local commit only, nothing pushed.
+
+## 2026-11-25 — task 6 app shell
+
+Wired `MymindApp`, go_router routes `/` and `/card/:id`, Riverpod providers, persisted theme mode, and SQLite database bootstrap. The router test failed before implementation and passes after; analyzer clean. Committed the Flutter platform scaffold from Task 1's `flutter create` and removed the obsolete counter test. Local commit only, nothing pushed.
