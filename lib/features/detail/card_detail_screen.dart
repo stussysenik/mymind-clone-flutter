@@ -59,6 +59,7 @@ class _DetailBody extends ConsumerStatefulWidget {
 
 class _DetailBodyState extends ConsumerState<_DetailBody> {
   late Card _latest = widget.card;
+  String? _error;
   late final TextEditingController _title =
       TextEditingController(text: widget.card.title);
   late final TextEditingController _note =
@@ -71,9 +72,23 @@ class _DetailBodyState extends ConsumerState<_DetailBody> {
     super.dispose();
   }
 
-  void _write(Card card) {
-    setState(() => _latest = card);
-    ref.read(cardsRepositoryProvider).updateCard(card);
+  Future<void> _write(Card card) async {
+    final previous = _latest;
+    setState(() {
+      _latest = card;
+      _error = null;
+    });
+    try {
+      await ref.read(cardsRepositoryProvider).updateCard(card);
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _latest = previous;
+        _title.text = previous.title;
+        _note.text = previous.body;
+        _error = 'Could not save';
+      });
+    }
   }
 
   void _editTitle(String value) => _write(_latest.copyWith(
@@ -143,6 +158,13 @@ class _DetailBodyState extends ConsumerState<_DetailBody> {
             decoration: const InputDecoration(border: InputBorder.none),
             onChanged: _editTitle,
           ),
+          if (_error != null)
+            Text(
+              _error!,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.error,
+              ),
+            ),
           if (_latest.summary.isNotEmpty)
             Text(_latest.summary, style: theme.textTheme.bodyMedium),
           SizedBox(height: AppTokens.gutter),

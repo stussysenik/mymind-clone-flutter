@@ -24,11 +24,17 @@ Card _card({
       enrichmentStage: stage,
     );
 
-Future<void> _pump(WidgetTester tester, {required Card card}) async {
+Future<void> _pump(
+  WidgetTester tester, {
+  required Card card,
+  bool throwOnUpdate = false,
+}) async {
   await tester.pumpWidget(ProviderScope(
     overrides: [
-      cardsRepositoryProvider
-          .overrideWithValue(FakeCardsRepository(initial: [card])),
+      cardsRepositoryProvider.overrideWithValue(FakeCardsRepository(
+        initial: [card],
+        throwOnUpdate: throwOnUpdate,
+      )),
     ],
     child: MaterialApp(home: CardDetailScreen(cardId: card.id)),
   ));
@@ -51,5 +57,19 @@ void main() {
     await tester.tap(find.text('Retry'));
     await tester.pumpAndSettle();
     expect(find.text('Edited'), findsOneWidget);
+  });
+
+  testWidgets('failed title write shows an error and restores the old title',
+      (tester) async {
+    await _pump(
+      tester,
+      card: _card(title: 'Mine'),
+      throwOnUpdate: true,
+    );
+    await tester.enterText(find.byKey(const Key('detail-title')), 'Edited');
+    await tester.pumpAndSettle();
+
+    expect(find.text('Could not save'), findsOneWidget);
+    expect(find.text('Mine'), findsOneWidget);
   });
 }
