@@ -40,7 +40,12 @@ class _SaveSheetState extends ConsumerState<_SaveSheet> {
       repo: ref.read(cardsRepositoryProvider),
       enricher: ref.read(enricherProvider),
     );
-    final outcome = await controller.save(tab: _tab, value: value);
+    SaveOutcome outcome;
+    try {
+      outcome = await controller.save(tab: _tab, value: value);
+    } catch (_) {
+      outcome = SaveOutcome.failed;
+    }
 
     if (!mounted) return;
     if (outcome == SaveOutcome.failed) {

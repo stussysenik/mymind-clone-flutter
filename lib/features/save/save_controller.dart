@@ -38,7 +38,11 @@ class SaveController {
       try {
         await repo.updateCard(withEnrichment(card, result));
       } catch (_) {
-        await repo.deleteCard(card.id);
+        try {
+          await repo.deleteCard(card.id);
+        } catch (_) {
+          // A failed rollback still reports failure so the sheet can show it.
+        }
         return SaveOutcome.failed;
       }
       return SaveOutcome.saved;

@@ -57,3 +57,7 @@ Replaced the shell placeholder with the detail screen: hero box, title and note 
 ## 2026-11-25 — review fix: future card type
 
 Whole-branch review found that `intEnum<CardType>()` throws on an out-of-range persisted index, breaking the unknown-type anti-goal. Added `CardTypeConverter` with an `unknown` fallback and a raw-SQL regression test that failed before the fix and passes after. Local commit only, nothing pushed.
+
+## 2026-11-25 — review fix: save failure visibility
+
+Guarded the rollback delete and the sheet's save call so a write failure always returns `failed` and shows `Could not save` instead of leaving a ghost card with a stuck spinner. Two new regression tests failed before the fix and pass after. Local commit only, nothing pushed.

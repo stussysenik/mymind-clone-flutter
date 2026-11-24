@@ -6,10 +6,14 @@ import 'package:mymind/core/domain/card.dart';
 class FakeCardsRepository implements CardsRepository {
   FakeCardsRepository({
     this.throwOnInsert = false,
+    this.throwOnUpdate = false,
+    this.throwOnDelete = false,
     List<Card> initial = const [],
   }) : _cards = List<Card>.from(initial);
 
   final bool throwOnInsert;
+  final bool throwOnUpdate;
+  final bool throwOnDelete;
   final List<Card> _cards;
   final StreamController<List<Card>> _controller =
       StreamController<List<Card>>.broadcast();
@@ -30,6 +34,7 @@ class FakeCardsRepository implements CardsRepository {
 
   @override
   Future<void> updateCard(Card card) async {
+    if (throwOnUpdate) throw StateError('write failed');
     final index = _cards.indexWhere((item) => item.id == card.id);
     if (index >= 0) _cards[index] = card;
     _emit();
@@ -37,6 +42,7 @@ class FakeCardsRepository implements CardsRepository {
 
   @override
   Future<void> deleteCard(String id) async {
+    if (throwOnDelete) throw StateError('write failed');
     _cards.removeWhere((item) => item.id == id);
     _emit();
   }
