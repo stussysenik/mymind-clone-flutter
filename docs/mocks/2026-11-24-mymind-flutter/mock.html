@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MyMind Flutter — three screens</title>
+<style>
+  :root {
+    --accent: #FF6B4A;
+    --accent-hover: #E35332;
+    --light-bg: #F7F6F3;
+    --light-surface: #FFFFFF;
+    --light-fg: #2D2D2D;
+    --light-muted: #6B6B6B;
+    --dark-bg: #0B1020;
+    --dark-surface: #151D31;
+    --dark-fg: #F5EFE5;
+    --dark-muted: #9AA5BD;
+    --gutter: 8px;
+    --radius: 4px;
+    --touch: 48px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 24px;
+    background: var(--light-bg);
+    color: var(--light-fg);
+    font: 13px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  header { margin-bottom: 16px; }
+  header h1 { margin: 0 0 4px; font-size: 16px; font-weight: 600; }
+  header p { margin: 0; color: var(--light-muted); font-size: 12px; }
+  .row { display: flex; gap: 24px; align-items: flex-start; }
+  .phone {
+    width: 390px; height: 844px; flex: none;
+    background: var(--light-bg);
+    border: 1px solid rgba(0,0,0,.12);
+    border-radius: 18px;
+    overflow: hidden;
+    position: relative;
+    display: flex; flex-direction: column;
+  }
+  .status { height: 28px; padding: 8px 16px 0; font-size: 10px; color: var(--light-muted); }
+  .bar { height: var(--touch); display: flex; align-items: center; padding: 0 16px; gap: 8px; }
+  .bar .title { font-size: 15px; font-weight: 600; flex: 1; }
+  .bar .count { color: var(--light-muted); font-size: 12px; }
+  .iconbtn {
+    width: var(--touch); height: var(--touch);
+    display: grid; place-items: center;
+    border: 0; background: transparent; color: var(--light-muted);
+    font-size: 16px; border-radius: var(--radius);
+  }
+  .search {
+    margin: 0 16px 8px; height: 44px; padding: 0 12px;
+    display: flex; align-items: center; gap: 8px;
+    background: var(--light-surface); border: 1px solid rgba(0,0,0,.10);
+    border-radius: var(--radius); color: var(--light-muted); font-size: 13px;
+  }
+  .chips { display: flex; gap: 6px; padding: 0 16px 10px; overflow: hidden; }
+  .chip {
+    height: 30px; padding: 0 12px; display: grid; place-items: center;
+    border: 1px solid rgba(0,0,0,.14); border-radius: 16px;
+    color: var(--light-muted); font-size: 11px; white-space: nowrap;
+  }
+  .chip.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .grid { flex: 1; display: flex; gap: var(--gutter); padding: 0 16px 80px; overflow: hidden; }
+  .col { flex: 1; display: flex; flex-direction: column; gap: var(--gutter); }
+  .card {
+    background: var(--light-surface); border: 1px solid rgba(0,0,0,.08);
+    border-radius: var(--radius); overflow: hidden;
+  }
+  .card .media { background: #D8DDE3; }
+  .card .media.warm { background: #E7CFC4; }
+  .card .media.cool { background: #C6D3D8; }
+  .card .pad { padding: 8px; }
+  .card .t { font-size: 12px; font-weight: 600; line-height: 1.35; }
+  .card .s { font-size: 11px; color: var(--light-muted); margin-top: 4px; }
+  .card .tags { font-size: 10px; color: var(--accent); margin-top: 6px; }
+  .fab {
+    position: absolute; right: 16px; bottom: 16px;
+    width: 56px; height: 56px; border-radius: 28px;
+    background: var(--accent); color: #fff; border: 0;
+    display: grid; place-items: center; font-size: 26px;
+  }
+  .scrim { position: absolute; inset: 0; background: rgba(11,16,32,.45); }
+  .sheet {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    background: var(--light-surface); border-radius: 12px 12px 0 0;
+    padding: 8px 16px 20px;
+  }
+  .grab { width: 36px; height: 4px; background: rgba(0,0,0,.18); border-radius: 2px; margin: 0 auto 12px; }
+  .sheet h2 { margin: 0; font-size: 14px; flex: 1; }
+  .sheet .head { display: flex; align-items: center; height: 44px; }
+  .tabs { display: flex; gap: 6px; margin: 8px 0 12px; }
+  .tab {
+    height: 34px; padding: 0 14px; border-radius: var(--radius);
+    border: 1px solid rgba(0,0,0,.14); font-size: 12px; color: var(--light-muted);
+    display: grid; place-items: center;
+  }
+  .tab.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .field {
+    min-height: 96px; border: 1px solid rgba(0,0,0,.14); border-radius: var(--radius);
+    padding: 10px; color: var(--light-muted); font-size: 12px;
+  }
+  .meta { display: flex; justify-content: space-between; margin-top: 12px; font-size: 11px; color: var(--light-muted); }
+  .savebtn {
+    margin-top: 16px; width: 100%; height: var(--touch);
+    background: var(--accent); color: #fff; border: 0; border-radius: var(--radius);
+    font-size: 13px; font-weight: 600;
+  }
+  .detail .hero { height: 260px; background: #D8DDE3; margin: 8px 16px; border-radius: var(--radius); }
+  .detail .content { padding: 0 16px; }
+  .detail h3 { margin: 8px 0 6px; font-size: 16px; line-height: 1.3; }
+  .detail p { margin: 0 0 12px; font-size: 12px; color: var(--light-muted); line-height: 1.5; }
+  .detail .tagline { font-size: 11px; color: var(--accent); margin-bottom: 10px; }
+  .link { font-size: 11px; color: var(--accent); margin-bottom: 14px; }
+  .note {
+    border: 1px solid rgba(0,0,0,.14); border-radius: var(--radius);
+    padding: 10px; min-height: 70px; font-size: 12px; color: var(--light-muted);
+  }
+  .states {
+    margin-top: 20px; padding: 12px 16px; border: 1px dashed rgba(0,0,0,.2);
+    border-radius: var(--radius); font-size: 12px; color: var(--light-muted);
+  }
+  .states b { color: var(--light-fg); font-weight: 600; }
+</style>
+</head>
+<body>
+<header>
+  <h1>MyMind Flutter — mobile first</h1>
+  <p>Palette and spacing from the canonical token source. Accent marks state only.</p>
+</header>
+<div class="row">
+
+  <section class="phone" aria-label="Library">
+    <div class="status">9:41</div>
+    <div class="bar"><span class="title">mymind</span><span class="count">42</span><button class="iconbtn" aria-label="settings">⚙</button></div>
+    <div class="search">⌕ &nbsp;Search</div>
+    <div class="chips">
+      <span class="chip on">all</span><span class="chip">article</span><span class="chip">image</span>
+      <span class="chip">note</span><span class="chip">social</span><span class="chip">archive</span>
+    </div>
+    <div class="grid">
+      <div class="col">
+        <div class="card"><div class="media warm" style="height:132px"></div><div class="pad"><div class="t">Notes on a used bookstore</div><div class="s">Universal knowledge for 2€</div><div class="tags">#books #ideas</div></div></div>
+        <div class="card"><div class="pad"><div class="t">A small note</div><div class="s">Pick-up-and-play, no folders</div><div class="tags">#note</div></div></div>
+        <div class="card"><div class="media cool" style="height:96px"></div><div class="pad"><div class="t">Interface study</div><div class="tags">#design</div></div></div>
+      </div>
+      <div class="col">
+        <div class="card"><div class="pad"><div class="t">Link saved from x.com</div><div class="s">A poetical observation</div><div class="tags">#read</div></div></div>
+        <div class="card"><div class="media" style="height:150px"></div><div class="pad"><div class="t">Clip from a video</div><div class="tags">#video</div></div></div>
+        <div class="card"><div class="pad"><div class="t">Fragment</div><div class="s">Untagged until enriched</div><div class="tags">#untagged</div></div></div>
+      </div>
+    </div>
+    <button class="fab" aria-label="save">+</button>
+  </section>
+
+  <section class="phone" aria-label="Save sheet">
+    <div class="status">9:41</div>
+    <div class="bar"><span class="title">mymind</span><span class="count">42</span></div>
+    <div class="grid" style="opacity:.35">
+      <div class="col"><div class="card"><div class="media warm" style="height:132px"></div></div></div>
+      <div class="col"><div class="card"><div class="media cool" style="height:150px"></div></div></div>
+    </div>
+    <div class="scrim"></div>
+    <div class="sheet">
+      <div class="grab"></div>
+      <div class="head"><h2>Save</h2><button class="iconbtn" aria-label="close">✕</button></div>
+      <div class="tabs"><span class="tab on">URL</span><span class="tab">Note</span><span class="tab">Image</span></div>
+      <div class="field">Paste a link or type a note</div>
+      <div class="meta"><span>tags: design, read</span><span>saving…</span></div>
+      <button class="savebtn">Save</button>
+    </div>
+  </section>
+
+  <section class="phone detail" aria-label="Card detail">
+    <div class="status">9:41</div>
+    <div class="bar"><button class="iconbtn" aria-label="back">←</button><span style="flex:1"></span><span class="count">archive</span><button class="iconbtn" aria-label="more">⋮</button></div>
+    <div class="hero"></div>
+    <div class="content">
+      <h3>Notes on a used bookstore</h3>
+      <p>They are selling universal knowledge and a childlike sense of wonder for 2€ at the used bookstore.</p>
+      <div class="tagline">#books #philosophy #nostalgia</div>
+      <div class="link">x.com ↗</div>
+      <div class="note">Add a thought…</div>
+    </div>
+  </section>
+</div>
+<div class="states">
+  <b>Honest states</b> &nbsp; Empty: “Nothing saved yet” &nbsp;·&nbsp; No search matches: “No matches” &nbsp;·&nbsp; Failed enrichment: “Retry” with no spinner
+</div>
+</body>
+</html>
