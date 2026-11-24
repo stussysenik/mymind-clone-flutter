@@ -1,0 +1,15 @@
+# Journal
+
+Append-only. One dated entry per repo change; a changed mind is a new entry marking the old one superseded.
+
+## 2026-11-24 — design doc for the Flutter port
+
+Wrote `docs/superpowers/specs/2026-11-24-mymind-flutter-design.md` from the canonical Next.js spec, the Redwood schema, and lessons mined from the 13 prototypes on GitHub and disk. Picked a local-first Flutter app on the owner's Riverpod/Drift/go_router stack. No product code, nothing pushed.
+
+## 2026-11-24 — builder-check resolutions
+
+Resolved all seven reviewer questions in the design doc: direct tab type with host refinement, archive/trash as Library filters, post-insert enrichment, rollback only on write failure, fixed tag vocabulary, source fields scoped to URL saves, and budgets as unmeasured targets. No product code, nothing pushed.
+
+## 2026-11-24 — implementation plan
+
+Wrote `docs/superpowers/plans/2026-11-24-mymind-flutter.md` with ten TDD tasks and started `DOCS.md` as the ledger. Made one centralized token source an explicit global constraint per owner direction, and fixed a tile-key mismatch found in self-review. No product code, nothing pushed.
