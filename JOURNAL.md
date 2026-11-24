@@ -65,3 +65,7 @@ Guarded the rollback delete and the sheet's save call so a write failure always 
 ## 2026-11-25 — review fix: detail edit feedback
 
 Detail title and note writes are now awaited; a failure shows `Could not save` and restores the previous title and note instead of presenting an edit that will vanish on restart. The regression test failed before the fix and passes after. Local commit only, nothing pushed.
+
+## 2026-11-25 — visual gate approval recorded
+
+Owner approved `docs/mocks/2026-11-24-mymind-flutter/shot.png` in the same turn that authorized finishing the plan. Recorded the yes in the spec status and the board; the captured mock is the accepted reference for the shipped screens. Nothing pushed.

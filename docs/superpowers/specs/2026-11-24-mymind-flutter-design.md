@@ -1,7 +1,11 @@
 # MyMind Flutter — design
 
 Date: 2026-11-24
-Status: proposed, awaiting owner approval
+Status: approved 2026-11-25
+
+Owner approved `docs/mocks/2026-11-24-mymind-flutter/shot.png` in the reply that
+authorized finishing Tasks 6–10. No mock changes were requested; this status
+records that yes against the captured screenshot.
 
 ## Intent and why
 
