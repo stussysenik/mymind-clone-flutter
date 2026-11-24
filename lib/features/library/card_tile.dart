@@ -19,6 +19,7 @@ class CardTile extends StatelessWidget {
 
     return Semantics(
       button: true,
+      label: card.title,
       child: InkWell(
         key: tileKey,
         onTap: onTap,

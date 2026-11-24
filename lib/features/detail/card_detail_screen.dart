@@ -134,6 +134,8 @@ class _DetailBodyState extends ConsumerState<_DetailBody> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final actionStyle =
+        TextButton.styleFrom(foregroundColor: theme.colorScheme.onSurface);
     final hasMedia = _latest.imagePath != null ||
         _latest.type == CardType.image ||
         _latest.type == CardType.video;
@@ -207,11 +209,13 @@ class _DetailBodyState extends ConsumerState<_DetailBody> {
             spacing: AppTokens.gutter,
             children: [
               TextButton(
+                style: actionStyle,
                 key: const Key('detail-retry'),
                 onPressed: _retry,
                 child: const Text('Retry'),
               ),
               TextButton(
+                style: actionStyle,
                 key: const Key('detail-archive'),
                 onPressed: _toggleArchive,
                 child: Text(
@@ -219,11 +223,13 @@ class _DetailBodyState extends ConsumerState<_DetailBody> {
                 ),
               ),
               TextButton(
+                style: actionStyle,
                 key: const Key('detail-trash'),
                 onPressed: _toggleTrash,
                 child: Text(_latest.deletedAt == null ? 'Trash' : 'Restore'),
               ),
               TextButton(
+                style: actionStyle,
                 key: const Key('detail-delete'),
                 onPressed: _delete,
                 child: const Text('Delete'),

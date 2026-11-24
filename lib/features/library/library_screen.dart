@@ -111,6 +111,8 @@ class LibraryScreen extends ConsumerWidget {
       ),
       floatingActionButton: FloatingActionButton(
         key: const Key('save-fab'),
+        tooltip: 'Save',
+        shape: const CircleBorder(),
         onPressed: () => showSaveSheet(context),
         child: const Icon(Icons.add),
       ),
