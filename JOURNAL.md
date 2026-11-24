@@ -37,3 +37,7 @@ Built `docs/mocks/2026-11-24-mymind-flutter/mock.html` with the three mobile scr
 ## 2026-11-25 — task 6 app shell
 
 Wired `MymindApp`, go_router routes `/` and `/card/:id`, Riverpod providers, persisted theme mode, and SQLite database bootstrap. The router test failed before implementation and passes after; analyzer clean. Committed the Flutter platform scaffold from Task 1's `flutter create` and removed the obsolete counter test. Local commit only, nothing pushed.
+
+## 2026-11-25 — task 7 masonry tile
+
+Added `CardTile` and `MasonryGrid` with a centralized media aspect and hairline token. Unknown types render generically and a failed enrichment shows Retry without a spinner. Both tile tests failed before implementation and pass after. Local commit only, nothing pushed.

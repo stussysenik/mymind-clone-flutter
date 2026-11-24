@@ -17,8 +17,10 @@ abstract final class AppTokens {
   static const Color darkMuted = Color(0xFF9AA5BD);
 
   static const double gutter = 8;
+  static const double hairline = 1;
   static const double radius = 4;
   static const double rowHeight = 24;
+  static const double mediaAspect = 0.8;
   static const double touchTarget = 48;
 
   static const double smallText = 11;
