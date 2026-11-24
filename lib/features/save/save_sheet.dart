@@ -2,11 +2,7 @@ import 'package:flutter/material.dart' hide Card;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mymind/app/providers.dart';
 import 'package:mymind/core/design/tokens.dart';
-import 'package:mymind/core/domain/card.dart';
-import 'package:mymind/core/domain/card_operations.dart';
-import 'package:uuid/uuid.dart';
-
-enum SaveTab { url, note, image }
+import 'save_controller.dart';
 
 Future<void> showSaveSheet(BuildContext context) =>
     showModalBottomSheet<void>(
@@ -39,41 +35,22 @@ class _SaveSheetState extends ConsumerState<_SaveSheet> {
     if (value.isEmpty) return;
 
     setState(() => _saving = true);
-    final now = DateTime.now();
-    final card = Card(
-      id: const Uuid().v4(),
-      type: switch (_tab) {
-        SaveTab.url => CardType.website,
-        SaveTab.note => CardType.note,
-        SaveTab.image => CardType.image,
-      },
-      title: value,
-      body: value,
-      url: _tab == SaveTab.url ? value : null,
-      imagePath: _tab == SaveTab.image ? value : null,
-      tags: const [],
-      summary: value,
-      sourceKind: switch (_tab) {
-        SaveTab.url => SourceKind.webShare,
-        SaveTab.note => SourceKind.manual,
-        SaveTab.image => SourceKind.imagePick,
-      },
-      sourceUrl: _tab == SaveTab.url ? value : null,
-      createdAt: now,
-      updatedAt: now,
-    );
 
-    try {
-      final repo = ref.read(cardsRepositoryProvider);
-      await repo.insertCard(card);
-      final result = ref.read(enricherProvider).enrich(card);
-      await repo.updateCard(withEnrichment(card, result));
-      if (mounted) Navigator.of(context).pop();
-    } catch (_) {
-      if (mounted) setState(() => _error = 'Could not save');
-    } finally {
-      if (mounted) setState(() => _saving = false);
+    final controller = SaveController(
+      repo: ref.read(cardsRepositoryProvider),
+      enricher: ref.read(enricherProvider),
+    );
+    final outcome = await controller.save(tab: _tab, value: value);
+
+    if (!mounted) return;
+    if (outcome == SaveOutcome.failed) {
+      setState(() {
+        _error = 'Could not save';
+        _saving = false;
+      });
+      return;
     }
+    Navigator.of(context).pop();
   }
 
   @override

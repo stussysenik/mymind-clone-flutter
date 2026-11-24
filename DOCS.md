@@ -19,5 +19,5 @@
 - [x] Task 6 — App shell, providers, theme
 - [x] Task 7 — Card tile and masonry grid
 - [x] Task 8 — Library screen
-- [ ] Task 9 — Optimistic save sheet
+- [x] Task 9 — Optimistic save sheet
 - [ ] Task 10 — Card detail screen

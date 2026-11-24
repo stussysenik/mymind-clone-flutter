@@ -45,3 +45,7 @@ Added `CardTile` and `MasonryGrid` with a centralized media aspect and hairline 
 ## 2026-11-25 — task 8 library screen
 
 Replaced the shell placeholder with the real Library: count, theme toggle, tag menu, search, type/archive/trash chips, masonry grid, and save FAB. Added an honest minimal save sheet so the FAB performs a real insert with enrichment and a visible failure state. Screen tests failed before implementation and pass after; full suite green. Local commit only, nothing pushed.
+
+## 2026-11-25 — task 9 save controller
+
+Extracted `SaveController` with optimistic insert, enrichment after insert, rollback on write failure, and a visible failed stage when only enrichment throws. Three tests failed before implementation and pass after; full suite green. Local commit only, nothing pushed.
