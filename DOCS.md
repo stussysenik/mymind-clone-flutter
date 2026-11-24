@@ -14,7 +14,7 @@
 - [x] Task 1 — Scaffold and centralized tokens
 - [x] Task 2 — Immutable domain core
 - [x] Task 3 — Deterministic local enricher
-- [ ] Task 4 — Drift database and repository
+- [x] Task 4 — Drift database and repository
 - [ ] Task 5 — Three-screen mock (visual gate)
 - [ ] Task 6 — App shell, providers, theme
 - [ ] Task 7 — Card tile and masonry grid

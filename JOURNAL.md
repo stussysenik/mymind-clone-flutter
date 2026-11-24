@@ -25,3 +25,7 @@ Added the immutable Freezed `Card`, enums, `filterCards`, `isVisible`, and `with
 ## 2026-11-24 — task 3 local enricher
 
 Added `Enricher`, `LocalEnricher`, and the host-to-type table with a fixed tag vocabulary and 200-character summary. Both tests failed before implementation and pass after. Local commit only, nothing pushed.
+
+## 2026-11-24 — task 4 data layer
+
+Added the Drift `Cards` table as `CardRow`, `AppDatabase`, `DriftCardsRepository` and a test-only `FakeCardsRepository`. The row/data class name collision was resolved by `@DataClassName`; the repository test failed before implementation and passes after. Local commit only, nothing pushed.
