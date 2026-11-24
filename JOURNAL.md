@@ -13,3 +13,11 @@ Resolved all seven reviewer questions in the design doc: direct tab type with ho
 ## 2026-11-24 — implementation plan
 
 Wrote `docs/superpowers/plans/2026-11-24-mymind-flutter.md` with ten TDD tasks and started `DOCS.md` as the ledger. Made one centralized token source an explicit global constraint per owner direction, and fixed a tile-key mismatch found in self-review. No product code, nothing pushed.
+
+## 2026-11-24 — task 1 tokens
+
+Scaffolded Flutter 3.41.3 with the owner's Riverpod/Drift/go_router dependency set and added `lib/core/design/tokens.dart` plus `themes.dart` as the single design source. Token test failed before implementation and passes after; analyzer clean. Local commit only on `feat/mymind-flutter`, nothing pushed.
+
+## 2026-11-24 — task 2 domain core
+
+Added the immutable Freezed `Card`, enums, `filterCards`, `isVisible`, and `withEnrichment` with no Flutter imports. Three domain tests failed before implementation and pass after. Local commit only, nothing pushed.

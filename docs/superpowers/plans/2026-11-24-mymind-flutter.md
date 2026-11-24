@@ -10,6 +10,21 @@
 
 **Spec:** `docs/superpowers/specs/2026-11-24-mymind-flutter-design.md`
 
+## Context
+
+The repo was empty at kickoff; Flutter 3.41.3 is installed. Mobile (iOS and Android) is
+the target, so the wireframe and controls are mobile-first. This plan implements the
+approved local-first design; the spec is the binding authority.
+
+```mermaid
+flowchart LR
+    Save[Save sheet] --> Repo[Cards repository]
+    Enrich[Local enricher] --> Repo
+    Repo --> DB[(Drift SQLite)]
+    Repo --> Grid[Library masonry]
+    Repo --> Detail[Card detail]
+```
+
 ## Global Constraints
 
 - Flutter 3.41.3 / Dart 3.11.1; `environment: sdk: ^3.11.1`.
@@ -235,7 +250,7 @@ Expected: PASS.
 ### Task 5: Three-screen mock (visual gate)
 
 **Files:**
-- Create: `docs/mocks/2026-11-24-mymind-flutter/index.html`
+- Create: `docs/mocks/2026-11-24-mymind-flutter/mock.html`
 
 **Interfaces:**
 - Consumes: token values from the spec. Produces: a static three-panel mock for owner review. This is a throwaway artifact; `tokens.dart` stays authoritative.
@@ -246,7 +261,7 @@ Three 390x844 panels side by side: Library with two-column masonry and filter ch
 
 - [ ] **Step 2: Verify visually**
 
-Open `docs/mocks/2026-11-24-mymind-flutter/index.html` in a browser and capture a screenshot into the same folder. Check: 44px save target, no list view, honest empty state shown as a note, one accent colour only.
+Open `docs/mocks/2026-11-24-mymind-flutter/mock.html` in a browser and capture `shot.png` into the same folder. Check: 44px save target, no list view, honest empty state shown as a note, one accent colour only.
 
 - [ ] **Step 3: Get owner review**
 
