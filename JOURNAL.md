@@ -77,3 +77,4 @@ Ran the app on iOS simulators (iPhone 16 light, iPhone 17 Pro Max dark) and comp
 ## 2026-11-25 — final verification
 
 A fresh review found four Important findings: out-of-range persisted type crashed the feed, rollback could hide a ghost card, detail edits failed silently, and the mock's owner yes was not recorded. Each is fixed with a failing-then-passing test or a committed record. Final `flutter test` 22/22 and `flutter analyze` clean; simulator screenshots prove light, dark, save, and detail surfaces. All ten plan tasks and final checks ticked. Committed the CocoaPods-generated iOS project changes and `Podfile.lock` from the simulator run; ignored `.flowdeck/` scratch. Stopping for owner review; nothing pushed.
+2026-11-27 — desktop sync: local work pushed to remote; tip verified against remote ref
